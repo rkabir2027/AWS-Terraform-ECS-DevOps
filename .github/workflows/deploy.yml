@@ -39,7 +39,7 @@ jobs:
         run: |
           docker build -t devops-app:test ./app
 
-           - name: Test Docker container
+      - name: Test Docker container
         run: |
           docker run -d --name app-test -p 8080:8080 devops-app:test
 
@@ -57,6 +57,7 @@ jobs:
         run: |
           docker logs app-test || true
           docker exec app-test nginx -T || true
+
       - name: Remove test container
         if: always()
         run: docker rm -f app-test || true
